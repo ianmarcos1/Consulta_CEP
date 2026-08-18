@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* Reset básico */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", Arial, sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+      }
+
+      .container {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: 0.3s;
+      }
+
+      input:focus {
+        border-color: #007bff;
+        outline: none;
+        box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        border: none;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      footer {
+        text-align: center;
+        font-size: 13px;
+        color: #555;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Consulta de CEP</h1>
+      <input type="text" id="cep" placeholder="Digite o CEP" />
+      <button onclick="carregarCEP()">Buscar</button> <br />
+
+      <input type="text" id="rua" placeholder="Rua" />
+      <input type="text" id="bairro" placeholder="Bairro" />
+      <input type="text" id="cidade" placeholder="Cidade" />
+
+      <footer>Feito com 💙 por Você</footer>
+    </div>
+
+    <script>
+      const inputCEP = document.querySelector("#cep");
+      const inputRua = document.querySelector("#rua");
+      const inputBairro = document.querySelector("#bairro");
+      const inputCidade = document.querySelector("#cidade");
+
+      async function carregarCEP() {
+        // CONSUMO DE API
+        const url = `https://viacep.com.br/ws/${inputCEP.value}/json/`;
+
+        const resposta = await fetch(url);
+        const dados = await resposta.json();
+        console.log(dados.logradouro);
+        console.log(dados.bairro);
+        console.log(dados.localidade);
+        console.log(dados.uf);
+
+        // DOM
+        rua.value = dados.logradouro;
+        bairro.value = dados.bairro;
+        cidade.value = dados.localidade;
+      }
+    </script>
+  </body>
+</html>
